@@ -82,14 +82,14 @@ added = 2026-12-10
 depends_on = ["BL-02"]
 features = ["CHARTE-01"]
 tasks = [
-  "[ ] Validé par Frantz",
+  "[x] Validé par Frantz",
   "[ ] Thèmes altaira et altaira-light, contrastes vérifiés",
   "[ ] Polices Jost et Work Sans servies par l'application",
 ]
 
 [[item]]
 id = "BL-06"
-title = "Légende des symboles utilisés sur la carte"
+title = "Légende discrète de toute la notation utilisée sur la carte"
 moscow = "should"
 milestone = "R1"
 module = "carte"
@@ -99,7 +99,7 @@ depends_on = ["BL-02"]
 features = ["CARTE-03"]
 tasks = [
   "[x] Demandée par Frantz",
-  "[ ] Spécification validée par Frantz",
-  "[ ] Mot-clé legend et rendu des seuls symboles présents, libellés traduits",
+  "[x] Spécification validée par Frantz",
+  "[ ] Mot-clé legend et rendu des seuls éléments de notation présents, libellés traduits",
   "[ ] Contrastes vérifiés, présente dans les exports",
 ]

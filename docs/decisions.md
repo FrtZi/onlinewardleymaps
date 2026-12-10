@@ -83,17 +83,46 @@ navigateur suffit ; à reconsidérer si l'agent doit produire des images sans in
 
 ## D-07 · Charte Altaïra : deux thèmes de carte, sombre et clair (2026-12-10)
 
-**Choix.** Deux thèmes de plus, choisis comme les autres par la ligne `style` : `style altaira` (sombre, celui
-par défaut de la charte) et `style altaira-light` (clair). Leurs couleurs reprennent la palette de la charte
-telle que le site l'applique (sombre : fond `#0A0A0A`, cartes `#171310`, titres `#FAEDD9`, texte `#E8E6E0`,
-ambre `#FF9A3C` ; clair : fond `#FAFAFA`, encre `#0A0A0A`, texte `#3A362F`, cartes `#F1EEE7`, liens
-`#A15917`). Polices de la charte : Jost pour le titre, Work Sans pour le reste, servies par l'application
-elle-même (paquets `@fontsource`), sans appel à un service extérieur.
+**Choix.** Deux thèmes de plus, choisis comme les autres par la ligne `style` : `style altaira` (sombre) et
+`style altaira-light` (clair). Couleurs reprises **telles quelles** des deux thèmes du modèle PowerPoint de la
+charte (*Altaira dark*, *Altaira light*), identiques à celles du site :
+
+| Rôle sur la carte | Sombre | Clair |
+|-------------------|--------|-------|
+| Fond | `#0A0A0A` | `#FAFAFA` |
+| Titre | `#FAEDD9` (crème) | `#0A0A0A` (encre) |
+| Texte, composants | `#E8E6E0` | `#3A362F` |
+| Liens, axes, texte atténué | `#B8AFA0` | `#57524A` |
+| Fond des groupes, de la légende | `#171310` | `#F1EEE7` |
+| Bordures discrètes | `#332C22` | `#DCD5C6` |
+| Accent : évolution, goulet | `#FF9A3C` (ambre) | `#A15917` (ambre lisible sur clair) |
+| Sain | `#B8AFA0` | `#57524A` |
+
+Polices de la charte : Jost Light pour le titre, Work Sans pour le reste, servies par l'application elle-même
+(paquets `@fontsource`), sans appel à un service extérieur.
+
+**Pourquoi « sain » sans vert.** La charte n'a pas de vert ; un statut n'est jamais porté par la couleur seule
+(icône + libellé, ACCES-01). Le goulet prend l'ambre, seule couleur vive, et le sain reste neutre : l'œil va
+d'abord à ce qui pose problème.
 
 **Écarté.**
 - *Un sélecteur de charte dans l'interface* : la ligne `style` existe déjà, est enregistrée avec la carte et
   sera écrite par l'import CSV et l'agent ; un menu n'ajoute rien (YAGNI).
 - *Charger les polices depuis Google Fonts* : un appel extérieur à chaque ouverture, et rien n'est garanti
   hors ligne.
+- *Ajouter un rouge et un vert pour les statuts* : hors charte, et inutile puisque l'icône et le libellé portent
+  le sens.
 - *Thèmes aux noms neutres* : la charte est celle d'Altaïra et le fork existe pour ses audits ; la nommer
   dit ce qu'elle est.
+
+## D-08 · Légende calculée depuis la carte, dessinée par les mêmes symboles (2026-12-10)
+
+**Choix.** Une fonction pure lit la carte déjà analysée et rend la liste ordonnée des éléments de notation
+présents ; le rendu dessine chaque entrée avec **les composants de symbole de la carte**, réduits. La légende ne
+peut donc ni oublier un élément ni montrer un symbole différent de celui de la carte (CARTE-03).
+
+**Écarté.**
+- *Légende fixe (image ou liste complète)* : trop imposante, et montre des symboles absents de la carte.
+- *Légende hors du cadre de la carte* (bandeau sous l'axe) : l'export recadre sur la zone de la carte et la
+  couperait ; dedans, elle sort telle quelle dans le PNG et le SVG.
+- *Légende en HTML par-dessus le SVG* : absente des exports.

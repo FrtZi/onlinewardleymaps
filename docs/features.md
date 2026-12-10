@@ -9,7 +9,7 @@ liste que les ajouts du fork ; le reste est la fonctionnalité d'origine, prouv�
 Chaque fonctionnalité a un identifiant stable `CATÉGORIE-NN`, un type, un statut et une preuve. Un test qui la
 prouve porte son identifiant dans son nom (`describe('CARTE-01 …')`).
 
-Spécification validée par Frantz le 2026-12-10.
+Spécification validée par Frantz le 2026-12-10 (CARTE-03 et CHARTE-01 révisées puis validées le même jour).
 
 Statuts : **Prévu** (spécifié, pas commencé) · **En cours** · **Fait** · **Fait (amont)** (déjà dans le
 logiciel d'origine) · **À couvrir** (fait, preuve manquante).
@@ -23,7 +23,7 @@ logiciel d'origine) · **À couvrir** (fait, preuve manquante).
 | IMPORT-01 | Import d'un tableau CSV vers le texte de carte | Fonctionnelle | Prévu | Tests `IMPORT-01` |
 | EXPORT-01 | Export PNG double résolution et SVG | Fonctionnelle | Fait (amont), à couvrir | Manuel : voir la fiche |
 | EXPORT-02 | Les groupes et statuts apparaissent dans les exports | Fonctionnelle | Prévu | Test `EXPORT-02` (SVG) + manuel (PNG) |
-| CARTE-03 | Légende des symboles utilisés sur la carte | Fonctionnelle | Prévu | Tests `CARTE-03` + manuel (export) |
+| CARTE-03 | Légende discrète de toute la notation utilisée sur la carte | Fonctionnelle | Prévu | Tests `CARTE-03` + manuel (export) |
 | CHARTE-01 | Thèmes à la charte Altaïra, sombre et clair | Fonctionnelle | Prévu | Tests `CHARTE-01` + manuel (polices dans l'export PNG) |
 | ACCES-01 | Un statut n'est jamais porté par la seule couleur, contrastes AA | Non fonctionnelle (accessibilité) | Fait pour les thèmes existants | Tests `ACCES-01` (contrastes calculés depuis les jetons, chaque thème) |
 | COMPAT-01 | Une carte valide pour l'amont s'affiche à l'identique | Non fonctionnelle (compatibilité) | En cours | Suite de tests amont verte + tests `COMPAT-01` |
@@ -87,20 +87,43 @@ première paire de parenthèses : `(healthy) (buy)` perdait le `(buy)`. Il lit d
 
 ## CARTE-03 — Légende
 
-**Besoin.** Un lecteur qui ne connaît pas les cartes de Wardley doit comprendre les symboles sans explication
-orale : la taille et la teinte d'un nœud disent son type (simple, construit, acheté, externalisé, marché,
-écosystème), pas une quantité.
+**Besoin.** Un lecteur qui ne connaît pas les cartes de Wardley doit lire **toute** la carte sans explication
+orale : pas seulement les nœuds (dont la taille et la teinte disent le type, pas une quantité), mais aussi les
+liens, les flèches d'évolution, l'inertie, les zones, les groupes et les statuts.
 
-**Syntaxe.** Une ligne `legend`, facultative : sans elle, la carte ne change pas (COMPAT-01).
+**Syntaxe.** Une ligne facultative ; sans elle, la carte ne change pas (COMPAT-01).
 
-**Rendu.** Un cadre dans le coin bas-droit de la carte, qui ne liste **que** les symboles présents sur la carte
-(un symbole dessiné en petit, suivi de son libellé traduit) : types de composants, méthodes, statuts, groupes.
-Jetons de style par thème, contrastes AA (ACCES-01) ; présente dans les exports PNG et SVG.
+```
+legend                 // coin bas-droit de la carte
+legend [0.30, 0.02]    // ou à la position voulue (coin haut-gauche), comme une note
+```
+
+**Contenu.** Une entrée par élément de notation **présent sur la carte**, et seulement ceux-là, chacune = le
+symbole dessiné en petit + un libellé court traduit :
+
+| Famille | Éléments |
+|---------|----------|
+| Nœuds | composant, ancre, sous-carte, pipeline, marché, écosystème |
+| Méthodes | construit (`build`), acheté (`buy`), externalisé (`outsource`) |
+| Liens | dépendance, flux (avec ou sans valeur) |
+| Mouvement | évolution prévue (flèche et composant évolué), inertie, accélérateur, frein |
+| Zones | pionniers, colons, urbanistes ; groupe |
+| Statuts | goulet, sain |
+| Repères | annotation numérotée |
+
+**Discrète par construction.**
+- Petite : symboles réduits, texte plus petit que les libellés de la carte, entrées en colonnes pour rester basse
+  (au plus environ un cinquième de la hauteur de la carte) ; pas de titre « Légende ».
+- Légère : fond semi-transparent aux couleurs du thème, sans contour appuyé ; dessinée au-dessus des zones mais
+  ne masque pas un composant qu'on peut toujours déplacer avec `legend [v, m]`.
+- Les axes (genèse → commodité, chaîne de valeur) ne sont pas répétés : ils sont déjà nommés sur la carte.
 
 **Critères d'acceptation.**
-1. Sans ligne `legend`, rien n'est dessiné ; avec, une entrée par symbole utilisé, aucune pour les autres.
-2. Les libellés suivent la langue de l'interface.
-3. La légende apparaît dans l'export PNG (vérifié à la main) et dans le SVG (test).
+1. Sans ligne `legend`, rien n'est dessiné ; avec, une entrée par élément de notation utilisé, aucune pour les
+   autres, dans un ordre fixe (celui du tableau).
+2. Chaque symbole de la légende est dessiné par le même code que sur la carte : ils ne peuvent pas diverger.
+3. Les libellés suivent la langue de l'interface ; contrastes AA dans chaque thème (ACCES-01).
+4. La légende apparaît dans l'export SVG (test) et PNG (vérifié à la main).
 
 ## IMPORT-01 — Import d'un tableau CSV
 
@@ -151,14 +174,19 @@ nom du groupe, l'icône et le libellé du statut. Test automatique sur le SVG pr
 
 **Besoin.** Des cartes aux couleurs d'Altaïra pour les présentations, dans les deux options de sa charte.
 
-**Syntaxe.** `style altaira` (sombre) ou `style altaira-light` (clair), comme `style wardley`.
+**Source.** Le modèle PowerPoint officiel de la charte (dossier de la charte graphique), qui déclare deux thèmes,
+*Altaira dark* et *Altaira light* ; ce sont les valeurs que le site applique déjà. Détail des couleurs : D-07.
 
-**Rendu.** Fond, composants, liens, texte, groupes et statuts prennent les couleurs de la charte (voir D-07) ;
-le titre en Jost, le reste en Work Sans. Le thème est proposé dans l'autocomplétion et l'aide de syntaxe.
+**Syntaxe.** `style altaira` (sombre, l'option par défaut de la charte) ou `style altaira-light` (clair), comme
+`style wardley`.
+
+**Rendu.** Fond, composants, liens, texte, groupes, statuts et légende prennent les couleurs de la charte ; titre
+en Jost Light, le reste en Work Sans. L'ambre reste la seule couleur vive : c'est lui qui marque ce qui doit
+attirer l'œil (évolution, goulet). Le thème est proposé dans l'autocomplétion et l'aide de syntaxe.
 
 **Critères d'acceptation.**
 1. `style altaira` et `style altaira-light` changent le rendu ; les autres styles sont inchangés.
-2. Contrastes AA vérifiés depuis les jetons des deux thèmes (texte, groupes, statuts), comme ACCES-01.
+2. Chaque couleur vient de la palette de la charte ; contrastes AA vérifiés depuis les jetons (ACCES-01).
 3. L'export PNG garde les polices de la charte (vérifié à la main).
 
 ## ACCES-01 — Accessibilité des statuts et des groupes
