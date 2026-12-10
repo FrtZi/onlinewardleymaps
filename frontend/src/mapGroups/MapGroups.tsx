@@ -39,6 +39,7 @@ const MapGroupBox: React.FC<{group: MapGroup; bounds: ReturnType<typeof groupBou
             fillOpacity={theme.fillOpacity}
             stroke={theme.stroke}
             strokeWidth={theme.strokeWidth}
+            strokeOpacity={theme.strokeOpacity}
         />
         <text
             x={bounds.x + theme.labelPadding}
@@ -47,8 +48,9 @@ const MapGroupBox: React.FC<{group: MapGroup; bounds: ReturnType<typeof groupBou
             fill={theme.textColor}
             fontSize={theme.fontSize}
             fontWeight={theme.fontWeight}
-            fontFamily={fontFamily}>
-            {group.name}
+            fontFamily={fontFamily}
+            letterSpacing={theme.letterSpacing}>
+            {theme.uppercase ? group.name.toLocaleUpperCase() : group.name}
         </text>
     </g>
 );

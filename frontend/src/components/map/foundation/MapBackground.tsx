@@ -1,6 +1,7 @@
 import React from 'react';
 import {MapDimensions} from '../../../constants/defaults';
 import {DefaultThemes} from './Fill';
+import {AltairaDark, AltairaLight} from '../../../charter/altairaThemes';
 
 const fill: DefaultThemes = {
     wardley: 'url(#wardleyGradient)',
@@ -8,6 +9,8 @@ const fill: DefaultThemes = {
     plain: 'none',
     handwritten: 'none',
     dark: '#353347',
+    altaira: AltairaDark.containerBackground,
+    'altaira-light': AltairaLight.containerBackground,
 };
 
 export interface MapBackgroundProps {

@@ -1,3 +1,4 @@
+import {AltairaDark, AltairaLight} from '../charter/altairaThemes';
 import {Colour, Dark, Handwritten, Plain, Wardley} from '../constants/mapstyles';
 import {MapTheme} from '../types/map/styles';
 
@@ -11,4 +12,6 @@ export const MAP_BACKGROUNDS: Array<[string, MapTheme, string[]]> = [
     ['colour', Colour, ['#ffffff']],
     ['wardley', Wardley, ['#ffffff', '#c4c4c4']],
     ['dark', Dark, [Dark.containerBackground as string]],
+    ['altaira', AltairaDark, [AltairaDark.containerBackground as string]],
+    ['altaira-light', AltairaLight, [AltairaLight.containerBackground as string]],
 ];

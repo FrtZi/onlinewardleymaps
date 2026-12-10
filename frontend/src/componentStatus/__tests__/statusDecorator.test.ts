@@ -1,5 +1,6 @@
 import Converter from '../../conversion/Converter';
 import {Component} from '../../types/base';
+import {statusToShow} from '../componentStatus';
 import {statusDecorator} from '../statusDecorator';
 
 // Le convertisseur type ses éléments au plus large ; un composant lu porte bien position et décorateurs.
@@ -41,6 +42,16 @@ describe('CARTE-02 lecture du statut', () => {
     it("ignore un mot de statut qui n'est pas un décorateur", () => {
         expect(statusDecorator(null, 'component Healthy bottleneck finder [0.5, 0.5]')).toEqual({});
         expect(statusDecorator(null, 'component X [0.5, 0.5] (bottlenecks)')).toEqual({});
+    });
+});
+
+describe('CARTE-02 statut dessiné une seule fois', () => {
+    it('à la position actuelle du composant', () => {
+        expect(statusToShow({evolved: false, decorators: {status: 'bottleneck'}})).toBe('bottleneck');
+    });
+
+    it('pas sur la position cible de son évolution, qui hérite de ses décorateurs', () => {
+        expect(statusToShow({evolved: true, decorators: {status: 'bottleneck'}})).toBeUndefined();
     });
 });
 

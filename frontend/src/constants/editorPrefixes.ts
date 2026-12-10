@@ -39,6 +39,8 @@ export const EditorPrefixes: string[] = [
     'style handwritten',
     'style plain',
     'style dark',
+    'style altaira',
+    'style altaira-light',
     '(ecosystem)',
     '(market)',
     '(build)',

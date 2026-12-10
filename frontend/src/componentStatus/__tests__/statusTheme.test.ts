@@ -11,6 +11,11 @@ describe('ACCES-01 contrastes des statuts (CARTE-02)', () => {
                 expect(contrastRatio(status[name].color, background)).toBeGreaterThanOrEqual(WCAG_AA.text);
             });
 
+            it.each(mapBackgrounds)('contour de pastille visible sur %s (≥ 3:1)', background => {
+                const border = status[name].border ?? status[name].color;
+                expect(contrastRatio(border, background)).toBeGreaterThanOrEqual(WCAG_AA.graphics);
+            });
+
             it('marque de l’icône visible sur sa couleur (≥ 3:1)', () => {
                 expect(contrastRatio(theme.containerBackground as string, status[name].color)).toBeGreaterThanOrEqual(WCAG_AA.graphics);
             });

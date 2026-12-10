@@ -1,3 +1,9 @@
+// Polices de la charte Altaïra (CHARTE-01), servies par l'application : aucun appel à un service extérieur.
+// Next n'accepte les feuilles de style globales qu'ici.
+import '@fontsource/jost/600.css';
+import '@fontsource/work-sans/400.css';
+import '@fontsource/work-sans/400-italic.css';
+import '@fontsource/work-sans/700.css';
 import CssBaseline from '@mui/material/CssBaseline';
 import {ThemeProvider as MaterialUIThemeProvider} from '@mui/material/styles';
 import StylesProvider from '@mui/styles/StylesProvider';

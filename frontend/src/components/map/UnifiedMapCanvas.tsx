@@ -15,6 +15,7 @@ import {useCanvasState} from './hooks/useCanvasState';
 import {useMapEventHandlers} from './hooks/useMapEventHandlers';
 import {usePSTInteractions} from './hooks/usePSTInteractions';
 import {UnifiedMapCanvasProps} from './types/MapCanvasProps';
+import {AltairaDark, AltairaLight} from '../../charter/altairaThemes';
 
 // Debug mode for coordinate issues - set to false to disable debug indicators
 const DEBUG_COORDINATES = false;
@@ -403,6 +404,8 @@ function UnifiedMapCanvas(props: UnifiedMapCanvasProps) {
         plain: 'white',
         handwritten: 'white',
         dark: '#353347',
+        altaira: AltairaDark.containerBackground,
+        'altaira-light': AltairaLight.containerBackground,
     };
 
     const svgBackground = mapStyleDefs.className === 'wardley' ? 'white' : fill[mapStyleDefs.className as keyof typeof fill] || 'white';

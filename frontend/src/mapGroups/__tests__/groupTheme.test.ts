@@ -11,7 +11,8 @@ describe('ACCES-01 contrastes des groupes (CARTE-01)', () => {
         });
 
         it.each(mapBackgrounds)('contour visible sur %s (≥ 3:1)', background => {
-            expect(contrastRatio(group.stroke, background)).toBeGreaterThanOrEqual(WCAG_AA.graphics);
+            const contour = blend(group.stroke, background, group.strokeOpacity ?? 1);
+            expect(contrastRatio(contour, background)).toBeGreaterThanOrEqual(WCAG_AA.graphics);
         });
     });
 });

@@ -322,7 +322,7 @@ const MapComponent: React.FC<ModernMapComponentProps> = ({
             </Movable>
 
             {component.inertia && !component.evolved && component.evolving === false && (
-                <Inertia maturity={component.maturity + 0.02} visibility={component.visibility} mapDimensions={mapDimensions} />
+                <Inertia maturity={component.maturity + 0.02} visibility={component.visibility} mapDimensions={mapDimensions} stroke={mapStyleDefs?.inertia?.stroke} />
             )}
 
             <g transform={`translate(${posX},${posY})`}>

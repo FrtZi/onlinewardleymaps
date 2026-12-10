@@ -23,4 +23,8 @@ export interface MapGroupTheme {
     fontWeight: string;
     /** Distance entre le bord du contour et le nom, en pixels. */
     labelPadding: number;
+    strokeOpacity?: number;
+    /** Nom en capitales espacées, comme les noms de zone de la charte. */
+    uppercase?: boolean;
+    letterSpacing?: string;
 }

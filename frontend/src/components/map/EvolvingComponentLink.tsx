@@ -101,7 +101,7 @@ const EvolvingComponentLink: React.FC<ModernEvolvingComponentLinkProps> = ({
                 evolved={true}
             />
             {endElement.inertia && boundary !== undefined && (
-                <Inertia maturity={boundary} visibility={endElement.visibility} mapDimensions={mapDimensions} />
+                <Inertia maturity={boundary} visibility={endElement.visibility} mapDimensions={mapDimensions} stroke={mapStyleDefs.inertia?.stroke} />
             )}
         </>
     );

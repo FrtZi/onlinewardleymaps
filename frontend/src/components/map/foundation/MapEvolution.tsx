@@ -16,7 +16,7 @@ const MapEvolution: React.FunctionComponent<MapEvolutionProps> = ({mapDimensions
     return (
         <g
             id="Evolution"
-            fontFamily='"Helvetica Neue",Helvetica,Arial,sans-serif'
+            fontFamily={mapStyleDefs.axisFontFamily ?? '"Helvetica Neue",Helvetica,Arial,sans-serif'}
             fontSize="13px"
             fontStyle="italic"
             transform={'translate(0,' + mapDimensions.height + ')'}>

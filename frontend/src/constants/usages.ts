@@ -137,7 +137,7 @@ const usages: Usage[] = [
     {
         title: 'Available styles',
         summary: 'Change the look and feel of a map',
-        examples: ['style wardley', 'style handwritten', 'style colour', 'style dark'],
+        examples: ['style wardley', 'style handwritten', 'style colour', 'style dark', 'style altaira', 'style altaira-light'],
     },
     {
         title: 'Accelerator/Deaccelerator',

@@ -405,7 +405,9 @@ const ComponentText: React.FC<ModernComponentTextProps> = ({
         return component.label?.y || 0;
     };
 
-    const textFill = component.evolved ? styles.evolvedText : styles.text;
+    // Les thèmes déclarent textColor / evolvedTextColor ; text / evolvedText restent lus en premier pour les
+    // appelants qui les passent. Sans ce repli, le libellé retombait sur le noir, illisible sur fond sombre.
+    const textFill = component.evolved ? (styles.evolvedText ?? styles.evolvedTextColor) : (styles.text ?? styles.textColor);
     const fontSize = styles?.fontSize || '14px';
 
     const renderEditMode = () => {

@@ -1,0 +1,38 @@
+# Registre des défauts du fork : la source. La page lisible, docs/defects.md, en est générée par
+# `uv run --no-project --python 3.13 python tools/build_defects.py`, qui vérifie aussi chaque fiche (champs, listes, preuves, liens).
+#
+# Une fiche par défaut réel (code, configuration, contenu, outil, environnement, tiers, façon de travailler),
+# écrite avec sa correction, dans le même commit. Format commun aux projets (règles d'or). Valeurs permises : en
+# tête de tools/build_defects.py.
+
+[[defaut]]
+id = "DEF-001"
+date = 2026-12-10
+titre = "Les noms des composants restaient noirs sur un fond sombre"
+type = "tiers"
+etiquettes = ["amont", "rendu", "theme"]
+gravite = "majeur"
+statut = "résolu"
+constat = "Avec `style altaira`, comme déjà avec le `style dark` d'origine, les noms des composants s'affichaient en noir sur le fond sombre : presque illisibles, alors que le thème déclare une couleur de texte claire."
+cause = "Le libellé d'un composant (ComponentText) lisait `styles.text` et `styles.evolvedText`, alors que les thèmes déclarent `textColor` et `evolvedTextColor` ; faute de valeur, le symbole retombait sur `black`. Les tests d'origine passaient `text` à la main et ne voyaient rien."
+solution = "Le libellé lit `text` puis, à défaut, `textColor` (de même pour la couleur des composants évolués) : les appelants qui passent `text` sont inchangés."
+resultat = "Les noms des composants prennent la couleur du thème, en sombre comme en clair, et la correction profite aussi au thème dark d'origine."
+lecon = "Un thème se vérifie à l'écran, pas seulement par ses jetons : le test de contraste lisait des jetons justes que le rendu n'utilisait pas. Le test du libellé rend désormais le vrai composant avec un vrai thème."
+preuve = ["frontend/src/charter/__tests__/componentLabelColor.test.tsx"]
+liens = ["CHARTE-01"]
+
+[[defaut]]
+id = "DEF-002"
+date = 2026-12-10
+titre = "L'inertie et les numéros d'annotation restaient noirs sur un fond sombre"
+type = "tiers"
+etiquettes = ["amont", "rendu", "theme"]
+gravite = "mineur"
+statut = "résolu"
+constat = "Avec `style altaira`, le trait d'inertie et le numéro des annotations s'affichaient en noir, invisibles sur le fond sombre ou sur un disque ambre foncé en clair."
+cause = "Le symbole d'inertie avait `black` en dur et n'était appelé avec aucune couleur ; le numéro d'annotation était dessiné sans couleur (noir par défaut). Le jeton `annotation.text`, le plus proche, colore déjà le titre du cadre des annotations : le réutiliser rendait ce titre invisible."
+solution = "Deux jetons facultatifs, `inertia.stroke` et `annotation.numberColor`, lus par les symboles ; sans eux, le noir d'origine reste. Les thèmes de la charte les déclarent."
+resultat = "Inertie ambre et numéros lisibles dans les deux thèmes de la charte ; les thèmes de l'amont sont inchangés."
+lecon = "Avant de réutiliser un jeton existant, chercher tout ce qui le lit : un même nom peut colorer deux éléments sur des fonds différents."
+preuve = ["frontend/src/charter/__tests__/inertiaColor.test.tsx", "frontend/src/charter/__tests__/annotationNumberColor.test.tsx"]
+liens = ["CHARTE-01"]

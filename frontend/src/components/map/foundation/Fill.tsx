@@ -4,4 +4,6 @@ export interface DefaultThemes {
     plain: string;
     handwritten: string;
     dark: string;
+    altaira?: string;
+    'altaira-light'?: string;
 }

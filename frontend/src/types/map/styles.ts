@@ -31,6 +31,8 @@ export interface MapAnnotationTheme {
     boxStrokeWidth: number;
     boxFill: string;
     boxTextColour: string;
+    // Numéro dans le disque ; `text` colore déjà le titre du cadre des annotations (CHARTE-01).
+    numberColor?: string;
 }
 
 // Attitude Theme
@@ -86,6 +88,11 @@ export interface MapTheme {
     };
     attitudes: MapAttitudeTheme;
     group?: MapGroupTheme;
+    // Titre et axes : facultatifs, les thèmes de l'amont gardent leurs valeurs écrites en dur (CHARTE-01).
+    title?: {fill: string; fontFamily: string; fontWeight: string; fontSize: string};
+    axisFontFamily?: string;
+    // Trait d'inertie : noir en dur dans l'amont, invisible sur fond sombre.
+    inertia?: {stroke: string};
     status?: MapStatusTheme;
     methods: MapMethodsTheme;
     market?: {

@@ -21,7 +21,7 @@ export const MapGrid: React.FunctionComponent<MaoGridProps> = ({
         <g
             id="valueChain"
             transform={'translate(0,' + mapDimensions.height + ') rotate(270)'}
-            fontFamily='"Helvetica Neue",Helvetica,Arial,sans-serif'
+            fontFamily={mapStyleDefs.axisFontFamily ?? '"Helvetica Neue",Helvetica,Arial,sans-serif'}
             fontSize="13px">
             {showValueChainAxis && (
                 <>

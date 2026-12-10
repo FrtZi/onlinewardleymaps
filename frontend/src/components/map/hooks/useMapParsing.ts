@@ -3,6 +3,7 @@ import * as MapStyles from '../../../constants/mapstyles';
 import Converter from '../../../conversion/Converter';
 import {UnifiedConverter} from '../../../conversion/UnifiedConverter';
 import {IProvideFeatureSwitches} from '../../../types/base';
+import {CHARTER_THEMES} from '../../../charter/altairaThemes';
 
 interface UseMapParsingProps {
     mapText: string;
@@ -51,6 +52,7 @@ export const useMapParsing = (props: UseMapParsingProps): UseMapParsingReturn =>
     }, [mapText, featureSwitches]);
 
     const getMapStyleDefs = useCallback((style: string) => {
+        if (CHARTER_THEMES[style]) return CHARTER_THEMES[style];
         switch (style) {
             case 'colour':
             case 'color':

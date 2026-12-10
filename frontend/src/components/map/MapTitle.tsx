@@ -68,8 +68,8 @@ function MapTitle(props: MapTitleProps) {
                     showActionButtons={true}
                     x={0}
                     y={0}
-                    fontSize="20px"
-                    fontFamily='"Helvetica Neue",Helvetica,Arial,sans-serif'
+                    fontSize={mapStyleDefs?.title?.fontSize ?? '20px'}
+                    fontFamily={mapStyleDefs?.title?.fontFamily ?? '"Helvetica Neue",Helvetica,Arial,sans-serif'}
                     mapStyleDefs={mapStyleDefs}
                     autoFocus={true}
                     selectAllOnFocus={true}
@@ -90,9 +90,10 @@ function MapTitle(props: MapTitleProps) {
             x={0}
             y={-10}
             id={'mapTitle'}
-            fontWeight={'bold'}
-            fontSize={'20px'}
-            fontFamily='"Helvetica Neue",Helvetica,Arial,sans-serif'
+            fontWeight={mapStyleDefs?.title?.fontWeight ?? 'bold'}
+            fontSize={mapStyleDefs?.title?.fontSize ?? '20px'}
+            fontFamily={mapStyleDefs?.title?.fontFamily ?? '"Helvetica Neue",Helvetica,Arial,sans-serif'}
+            fill={mapStyleDefs?.title?.fill}
             onDoubleClick={handleDoubleClick}
             style={{
                 cursor: isEditable && onTitleUpdate ? 'pointer' : 'default',

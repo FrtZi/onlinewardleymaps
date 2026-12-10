@@ -21,7 +21,7 @@ const ModernAnnotationElementSymbol: React.FC<ModernAnnotationElementSymbolProps
                 stroke={styles.stroke}
                 strokeWidth={styles.strokeWidth}
             />
-            <text x="0" y="0" className="label draggable" textAnchor="middle" dominantBaseline="middle">
+            <text x="0" y="0" className="label draggable" textAnchor="middle" dominantBaseline="middle" fill={styles.numberColor}>
                 {annotation.number}
             </text>
         </>

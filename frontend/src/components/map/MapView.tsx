@@ -16,6 +16,7 @@ import {useFeatureSwitches} from '../FeatureSwitchesContext';
 import {ContextMenuProvider} from './ContextMenuProvider';
 import EvolutionStagesDialog from './EvolutionStagesDialog';
 import {DefaultThemes} from './foundation/Fill';
+import {AltairaDark, AltairaLight} from '../../charter/altairaThemes';
 import MapSizeDialog from './MapSizeDialog';
 
 // New custom hooks for separated concerns
@@ -428,6 +429,8 @@ const getContainerStyle = (mapStyleDefs: MapTheme): React.CSSProperties => {
         plain: 'none',
         handwritten: 'none',
         dark: '#353347',
+        altaira: AltairaDark.containerBackground,
+        'altaira-light': AltairaLight.containerBackground,
     };
 
     return {
