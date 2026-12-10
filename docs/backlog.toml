@@ -1,0 +1,105 @@
+# Le reste à faire du fork, au format du contrat de backlog (version 1).
+# Catalogue : features.md · pourquoi : decisions.md. Une sous-tâche se reconnaît à sa place : on n'en retire ni
+# n'en déplace aucune, les nouvelles vont à la fin.
+
+[[milestone]]
+code = "R1"
+name = "Release 1, la carte de maturité des audits data"
+
+[[item]]
+id = "BL-01"
+title = "Groupe : un contour nommé qui entoure un domaine"
+moscow = "must"
+milestone = "R1"
+module = "carte"
+status = "done"
+added = 2026-12-10
+features = ["CARTE-01"]
+tasks = [
+  "[x] Validé par Frantz",
+  "[x] Lecture du mot-clé group, lignes mal formées signalées",
+  "[x] Rendu derrière les composants, jetons par thème, contrastes vérifiés",
+  "[x] Coloration, autocomplétion et aide de syntaxe traduite",
+]
+
+[[item]]
+id = "BL-02"
+title = "Statut d'un composant : goulet ou sain, icône et libellé"
+moscow = "must"
+milestone = "R1"
+module = "carte"
+status = "done"
+added = 2026-12-10
+depends_on = ["BL-01"]
+features = ["CARTE-02", "ACCES-01"]
+tasks = [
+  "[x] Validé par Frantz",
+  "[x] Lecture des décorateurs (bottleneck) et (healthy)",
+  "[x] Icône et libellé traduit à côté du composant, contrastes vérifiés",
+  "[x] Coloration, autocomplétion et aide de syntaxe",
+]
+
+[[item]]
+id = "BL-03"
+title = "Import d'un tableau CSV vers le texte de carte"
+moscow = "must"
+milestone = "R1"
+module = "import"
+status = "to do"
+added = 2026-12-10
+depends_on = ["BL-01", "BL-02"]
+features = ["IMPORT-01"]
+tasks = [
+  "[x] Validé par Frantz",
+  "[ ] Fonction pure lignes → texte, avec ses cas d'erreur",
+  "[ ] Commande yarn csv-to-owm",
+]
+
+[[item]]
+id = "BL-04"
+title = "Groupes et statuts présents dans les exports PNG et SVG"
+moscow = "should"
+milestone = "R1"
+module = "export"
+status = "to do"
+added = 2026-12-10
+depends_on = ["BL-01", "BL-02"]
+features = ["EXPORT-01", "EXPORT-02"]
+tasks = [
+  "[x] Validé par Frantz",
+  "[ ] Test automatique sur le SVG exporté",
+  "[ ] Vérification à la main du PNG",
+]
+
+[[item]]
+id = "BL-05"
+title = "Thèmes à la charte Altaïra, sombre et clair"
+moscow = "should"
+milestone = "R1"
+module = "charte"
+status = "to do"
+added = 2026-12-10
+depends_on = ["BL-02"]
+features = ["CHARTE-01"]
+tasks = [
+  "[ ] Validé par Frantz",
+  "[ ] Thèmes altaira et altaira-light, contrastes vérifiés",
+  "[ ] Polices Jost et Work Sans servies par l'application",
+]
+
+[[item]]
+id = "BL-06"
+title = "Légende des symboles utilisés sur la carte"
+moscow = "should"
+milestone = "R1"
+module = "carte"
+status = "to do"
+added = 2026-12-10
+depends_on = ["BL-02"]
+features = ["CARTE-03"]
+tasks = [
+  "[x] Demandée par Frantz",
+  "[ ] Spécification validée par Frantz",
+  "[ ] Mot-clé legend et rendu des seuls symboles présents, libellés traduits",
+  "[ ] Contrastes vérifiés, présente dans les exports",
+]

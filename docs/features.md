@@ -19,11 +19,13 @@ logiciel d'origine) · **À couvrir** (fait, preuve manquante).
 | Id | Fonctionnalité | Type | Statut | Preuve |
 |----|----------------|------|--------|--------|
 | CARTE-01 | Groupe : sous-carte qui entoure un domaine | Fonctionnelle | Fait | Tests `CARTE-01` (`frontend/src/mapGroups/__tests__/`) |
-| CARTE-02 | Statut d'un composant : goulet ou sain | Fonctionnelle | Prévu | Tests `CARTE-02` (lecture et rendu) |
+| CARTE-02 | Statut d'un composant : goulet ou sain | Fonctionnelle | Fait | Tests `CARTE-02` (`frontend/src/componentStatus/__tests__/`) |
 | IMPORT-01 | Import d'un tableau CSV vers le texte de carte | Fonctionnelle | Prévu | Tests `IMPORT-01` |
 | EXPORT-01 | Export PNG double résolution et SVG | Fonctionnelle | Fait (amont), à couvrir | Manuel : voir la fiche |
 | EXPORT-02 | Les groupes et statuts apparaissent dans les exports | Fonctionnelle | Prévu | Test `EXPORT-02` (SVG) + manuel (PNG) |
-| ACCES-01 | Un statut n'est jamais porté par la seule couleur, contrastes AA | Non fonctionnelle (accessibilité) | En cours (groupes faits) | Tests `ACCES-01` |
+| CARTE-03 | Légende des symboles utilisés sur la carte | Fonctionnelle | Prévu | Tests `CARTE-03` + manuel (export) |
+| CHARTE-01 | Thèmes à la charte Altaïra, sombre et clair | Fonctionnelle | Prévu | Tests `CHARTE-01` + manuel (polices dans l'export PNG) |
+| ACCES-01 | Un statut n'est jamais porté par la seule couleur, contrastes AA | Non fonctionnelle (accessibilité) | Fait pour les thèmes existants | Tests `ACCES-01` (contrastes calculés depuis les jetons, chaque thème) |
 | COMPAT-01 | Une carte valide pour l'amont s'affiche à l'identique | Non fonctionnelle (compatibilité) | En cours | Suite de tests amont verte + tests `COMPAT-01` |
 | MAINT-01 | Le fork reste fusionnable avec l'amont | Non fonctionnelle (maintenabilité) | Prévu | Manuel : fusion de `upstream/main` à chaque montée |
 
@@ -76,8 +78,29 @@ porte jamais seule l'information (ACCES-01). Les icônes sont des tracés SVG, p
 d'icônes, pour sortir à l'identique dans les exports.
 
 **Critères d'acceptation.**
-1. `(bottleneck)` et `(healthy)` sont lus, seuls ou avec un autre décorateur.
+1. `(bottleneck)` et `(healthy)` sont lus, seuls ou avec un autre décorateur, dans n'importe quel ordre.
 2. Le composant affiche icône + libellé ; sans décorateur de statut, rien ne change.
+
+**Réalisation.** Le badge se place sous le composant et s'écarte des symboles plus grands (méthode, marché,
+écosystème) avec l'espacement d'étiquette de l'amont. Le lecteur des décorateurs de l'amont ne regardait que la
+première paire de parenthèses : `(healthy) (buy)` perdait le `(buy)`. Il lit désormais chacune.
+
+## CARTE-03 — Légende
+
+**Besoin.** Un lecteur qui ne connaît pas les cartes de Wardley doit comprendre les symboles sans explication
+orale : la taille et la teinte d'un nœud disent son type (simple, construit, acheté, externalisé, marché,
+écosystème), pas une quantité.
+
+**Syntaxe.** Une ligne `legend`, facultative : sans elle, la carte ne change pas (COMPAT-01).
+
+**Rendu.** Un cadre dans le coin bas-droit de la carte, qui ne liste **que** les symboles présents sur la carte
+(un symbole dessiné en petit, suivi de son libellé traduit) : types de composants, méthodes, statuts, groupes.
+Jetons de style par thème, contrastes AA (ACCES-01) ; présente dans les exports PNG et SVG.
+
+**Critères d'acceptation.**
+1. Sans ligne `legend`, rien n'est dessiné ; avec, une entrée par symbole utilisé, aucune pour les autres.
+2. Les libellés suivent la langue de l'interface.
+3. La légende apparaît dans l'export PNG (vérifié à la main) et dans le SVG (test).
 
 ## IMPORT-01 — Import d'un tableau CSV
 
@@ -123,6 +146,20 @@ nouvelle fonctionnalité de rendu.
 
 **Critère.** Une carte contenant un groupe et un composant goulet s'exporte en SVG et en PNG avec le contour, le
 nom du groupe, l'icône et le libellé du statut. Test automatique sur le SVG produit ; PNG vérifié à la main.
+
+## CHARTE-01 — Thèmes à la charte Altaïra
+
+**Besoin.** Des cartes aux couleurs d'Altaïra pour les présentations, dans les deux options de sa charte.
+
+**Syntaxe.** `style altaira` (sombre) ou `style altaira-light` (clair), comme `style wardley`.
+
+**Rendu.** Fond, composants, liens, texte, groupes et statuts prennent les couleurs de la charte (voir D-07) ;
+le titre en Jost, le reste en Work Sans. Le thème est proposé dans l'autocomplétion et l'aide de syntaxe.
+
+**Critères d'acceptation.**
+1. `style altaira` et `style altaira-light` changent le rendu ; les autres styles sont inchangés.
+2. Contrastes AA vérifiés depuis les jetons des deux thèmes (texte, groupes, statuts), comme ACCES-01.
+3. L'export PNG garde les polices de la charte (vérifié à la main).
 
 ## ACCES-01 — Accessibilité des statuts et des groupes
 

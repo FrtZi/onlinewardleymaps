@@ -2,9 +2,9 @@
 
 [← Retour au catalogue](features.md)
 
-Chaque décision : le choix, les options écartées et pourquoi.
+Chaque décision : le choix, les options écartées et pourquoi. Titre : `## D-NN · Titre (date)`.
 
-## D-01 — Partir d'OnlineWardleyMaps plutôt que construire
+## D-01 · Partir d'OnlineWardleyMaps plutôt que construire (2026-12-10)
 
 **Choix.** Forker `damonsk/onlinewardleymaps` (MIT, TypeScript, Next.js) et y ajouter le strict nécessaire.
 
@@ -16,7 +16,7 @@ Chaque décision : le choix, les options écartées et pourquoi.
 - *Proposer les ajouts à l'amont d'abord* : possible ensuite, mais on ne dépend pas du rythme de revue de
   l'amont pour avancer.
 
-## D-02 — Règles d'or appliquées aux ajouts, pas au code amont
+## D-02 · Règles d'or appliquées aux ajouts, pas au code amont (2026-12-10)
 
 **Choix.** Le code ajouté suit les règles d'or (fichiers courts, tests portant l'identifiant, jetons, pas de
 valeur en dur). Le code amont n'est pas réécrit : on n'y touche que pour brancher un ajout.
@@ -26,7 +26,7 @@ fusion de `upstream/main` conflictuelle et ferait perdre les correctifs de l'amo
 
 **Écarté.** *Aligner tout le dépôt sur les règles d'or* : coût élevé, fork impossible à maintenir.
 
-## D-03 — Groupe à coordonnées explicites, sur le modèle des attitudes
+## D-03 · Groupe à coordonnées explicites, sur le modèle des attitudes (2026-12-10)
 
 **Choix.** `group Nom [v1, m1, v2, m2]`, lu par une nouvelle stratégie d'extraction, rendu par un nouveau
 composant SVG, sur le modèle de `pioneers` (même format de coordonnées, mêmes fonctions de lecture, même
@@ -42,7 +42,7 @@ calcul de position).
 - *Déplacement à la souris dès la première version* : faisable plus tard avec le mécanisme des attitudes ;
   pas nécessaire quand la carte vient d'un tableau.
 
-## D-04 — Statut en décorateur entre parenthèses
+## D-04 · Statut en décorateur entre parenthèses (2026-12-10)
 
 **Choix.** `(bottleneck)` et `(healthy)`, ajoutés à la liste des décorateurs existants (`(build)`, `(buy)`,
 `(market)`…). Mots-clés en anglais comme le reste du langage ; libellés affichés traduits par l'i18n existante.
@@ -54,7 +54,7 @@ calcul de position).
   imprévisible. Le CSV, lui, accepte les valeurs françaises.
 - *Couleur seule* : interdit par les règles d'or et WCAG (ACCES-01).
 
-## D-05 — Import CSV : fonction pure en TypeScript + petit script, analyse par Papa Parse
+## D-05 · Import CSV : fonction pure en TypeScript + petit script, analyse par Papa Parse (2026-12-10)
 
 **Choix.**
 - Le cœur (`lignes du tableau → texte .owm`) est une **fonction pure** dans `frontend/src/tableImport/`, testée
@@ -73,10 +73,27 @@ calcul de position).
 - *Bouton d'import dans l'interface dès maintenant* : pas demandé (YAGNI) ; la fonction pure le rend facile
   plus tard.
 
-## D-06 — Export : garder celui de l'amont
+## D-06 · Export : garder celui de l'amont (2026-12-10)
 
 **Choix.** L'export PNG (échelle 2) et SVG existe déjà ; on ne le refait pas. On s'assure seulement que les
 ajouts y apparaissent (EXPORT-02), d'où des icônes en tracés SVG plutôt qu'en émojis ou en police d'icônes.
 
 **Écarté.** *Nouvel export côté serveur (navigateur sans tête)* : pas de besoin tant que l'export du
 navigateur suffit ; à reconsidérer si l'agent doit produire des images sans interface.
+
+## D-07 · Charte Altaïra : deux thèmes de carte, sombre et clair (2026-12-10)
+
+**Choix.** Deux thèmes de plus, choisis comme les autres par la ligne `style` : `style altaira` (sombre, celui
+par défaut de la charte) et `style altaira-light` (clair). Leurs couleurs reprennent la palette de la charte
+telle que le site l'applique (sombre : fond `#0A0A0A`, cartes `#171310`, titres `#FAEDD9`, texte `#E8E6E0`,
+ambre `#FF9A3C` ; clair : fond `#FAFAFA`, encre `#0A0A0A`, texte `#3A362F`, cartes `#F1EEE7`, liens
+`#A15917`). Polices de la charte : Jost pour le titre, Work Sans pour le reste, servies par l'application
+elle-même (paquets `@fontsource`), sans appel à un service extérieur.
+
+**Écarté.**
+- *Un sélecteur de charte dans l'interface* : la ligne `style` existe déjà, est enregistrée avec la carte et
+  sera écrite par l'import CSV et l'agent ; un menu n'ajoute rien (YAGNI).
+- *Charger les polices depuis Google Fonts* : un appel extérieur à chaque ouverture, et rien n'est garanti
+  hors ligne.
+- *Thèmes aux noms neutres* : la charte est celle d'Altaïra et le fork existe pour ses audits ; la nommer
+  dit ce qu'elle est.
