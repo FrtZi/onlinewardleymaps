@@ -13,6 +13,7 @@ import SubMapExtractionStrategy from './SubMapExtractionStrategy';
 import TitleExtractionStrategy from './TitleExtractionStrategy';
 import UrlExtractionStrategy from './UrlExtractionStrategy';
 import XAxisLabelsExtractionStrategy from './XAxisLabelsExtractionStrategy';
+import GroupExtractionStrategy from '../mapGroups/GroupExtractionStrategy';
 
 export default class Converter {
     featureSwitches: IProvideFeatureSwitches;
@@ -37,6 +38,7 @@ export default class Converter {
             new UrlExtractionStrategy(t),
             new AttitudeExtractionStrategy(t),
             new AcceleratorExtractionStrategy(t),
+            new GroupExtractionStrategy(t),
         ];
         const errorContainer = {errors: []};
 
@@ -61,6 +63,7 @@ export default class Converter {
             urls: [],
             attitudes: [],
             accelerators: [],
+            groups: [],
             title: '',
             errors: [],
         };

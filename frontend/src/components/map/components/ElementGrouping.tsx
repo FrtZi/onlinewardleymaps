@@ -9,9 +9,12 @@ import {ComponentRenderer} from '../renderers/ComponentRenderer';
 import {LinkRenderer} from '../renderers/LinkRenderer';
 import {PSTRenderer} from '../renderers/PSTRenderer';
 import MapPipelines from '../MapPipelines';
+import MapGroups from '../../../mapGroups/MapGroups';
+import {MapGroup} from '../../../mapGroups/mapGroup';
 
 interface ElementGroupingProps {
     mapAttitudes: any[];
+    mapGroups?: MapGroup[];
     mapDimensions: MapDimensions;
     mapStyleDefs: MapTheme;
     mapText: string;
@@ -83,6 +86,9 @@ interface ElementGroupingProps {
 export const ElementGrouping: React.FC<ElementGroupingProps> = React.memo(props => {
     return (
         <g id="mapContent">
+            {/* Groupes (CARTE-01) - dessinés en premier, derrière tout le reste */}
+            <MapGroups groups={props.mapGroups} mapDimensions={props.mapDimensions} mapStyleDefs={props.mapStyleDefs} />
+
             {/* PST Elements - Rendered first as they appear behind other elements */}
             <PSTRenderer
                 pstElements={props.mapElements.getPSTElements()}

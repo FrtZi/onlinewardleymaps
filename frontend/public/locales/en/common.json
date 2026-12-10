@@ -264,6 +264,8 @@
             "to_indicate_flow_-_with_label": "To indicate flow - with label",
             "pioneers,_settlers,_townplanners_area": "Pioneers, Settlers, Townplanners area",
             "add_areas_indicating_which_type_of_working_approach_supports_component_development": "Add areas indicating which type of working approach supports component development",
+            "group_around_a_domain": "Group around a domain",
+            "draw_a_named_outline_around_components_that_belong_to_the_same_domain": "Draw a named outline around components that belong to the same domain",
             "build,_buy,_outsource_components": "Build, buy, outsource components",
             "highlight_a_component_with_a_build,_buy,_or_outsource_method_of_execution": "Highlight a component with a build, buy, or outsource method of execution",
             "inertia_-_component_likely_to_face_resistance_to_change": "Inertia - component likely to face resistance to change."

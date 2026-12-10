@@ -53,6 +53,7 @@ export class UnifiedConverter {
         target.urls = source.urls || [];
         target.attitudes = source.attitudes || [];
         target.accelerators = source.accelerators || [];
+        target.groups = source.groups || [];
     }
 
     private transformAllComponentTypes(legacyMap: WardleyMap, unifiedMap: UnifiedWardleyMap): void {

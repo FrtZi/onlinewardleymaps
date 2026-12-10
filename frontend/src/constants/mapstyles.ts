@@ -118,6 +118,18 @@ export const Plain: MapTheme = {
         textColor: 'black',
         evolvedTextColor: 'red',
     },
+    // Groupes (CARTE-01) ; contrastes vérifiés par le test ACCES-01.
+    group: {
+        stroke: '#5a5a6e',
+        strokeWidth: 1.5,
+        fill: '#5a5a6e',
+        fillOpacity: 0.05,
+        radius: 12,
+        textColor: '#3d3d4d',
+        fontSize: '13px',
+        fontWeight: 'bold',
+        labelPadding: 8,
+    },
 };
 
 export const Handwritten = mergeIntoDefault({
@@ -273,6 +285,17 @@ export const Dark = mergeIntoDefault({
     pipelineArrowStroke: 'white',
     evolutionSeparationStroke: 'white',
     mapGridTextColor: 'rgba(255,255,255,.8)',
+    group: {
+        stroke: '#c8c8d8',
+        strokeWidth: 1.5,
+        fill: '#c8c8d8',
+        fillOpacity: 0.06,
+        radius: 12,
+        textColor: '#e6e6f0',
+        fontSize: '13px',
+        fontWeight: 'bold',
+        labelPadding: 8,
+    },
     pipelineArrowHeight: 5,
     pipelineArrowWidth: 5,
     strokeWidth: 1,

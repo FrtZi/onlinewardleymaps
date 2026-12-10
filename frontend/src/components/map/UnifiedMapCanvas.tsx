@@ -575,6 +575,7 @@ function UnifiedMapCanvas(props: UnifiedMapCanvasProps) {
                             mapStyleDefs={mapStyleDefs}
                             launchUrl={launchUrl}
                             mapAttitudes={wardleyMap.attitudes}
+                            mapGroups={wardleyMap.groups}
                             mapText={mapText}
                             mutateMapText={mutateMapText}
                             scaleFactor={scaleFactor}

@@ -240,6 +240,8 @@
             "to_indicate_flow_-_with_label": "フローを示す - ラベル付き",
             "pioneers,_settlers,_townplanners_area": "パイオニア、セトラー、タウンプランナーエリア",
             "add_areas_indicating_which_type_of_working_approach_supports_component_development": "コンポーネント開発をサポートする作業アプローチのタイプを示すエリアを追加",
+            "group_around_a_domain": "ドメインを囲むグループ",
+            "draw_a_named_outline_around_components_that_belong_to_the_same_domain": "同じドメインに属するコンポーネントを名前付きの枠で囲む",
             "build,_buy,_outsource_components": "ビルド、バイ、アウトソースのコンポーネント",
             "highlight_a_component_with_a_build,_buy,_or_outsource_method_of_execution": "ビルド、バイ、アウトソースの実行方法でコンポーネントをハイライト",
             "inertia_-_component_likely_to_face_resistance_to_change": "慣性 - コンポーネントは変更への抵抗に直面する可能性があります。"

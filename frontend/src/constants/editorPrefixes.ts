@@ -14,6 +14,7 @@ const attitudes: [string, string][] = ['pioneers', 'settlers', 'townplanners'].m
 const iterations: string[] = [
     ...attitudes,
     ['note', '<note text>', '[<visibility>, <maturity>]'],
+    ['group', '<name>', '[<visibility>, <maturity>, <visibility2>, <maturity2>]'],
     ['component', '<name>', '[<visibility>, <maturity>]'],
     ['accelerator', '<name>', '[<visibility>, <maturity>]'],
     ['deaccelerator', '<name>', '[<visibility>, <maturity>]'],

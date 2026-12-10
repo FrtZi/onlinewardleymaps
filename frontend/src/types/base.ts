@@ -1,3 +1,5 @@
+import type {MapGroup} from '../mapGroups/mapGroup';
+
 export interface Link {
     start: string;
     end: string;
@@ -154,6 +156,8 @@ export interface WardleyMap {
     urls: MapUrls[];
     attitudes: MapAttitudes[];
     accelerators: MapAccelerators[];
+    // Facultatif : les cartes construites ailleurs dans le code amont n'ont pas à le connaître (MAINT-01).
+    groups?: MapGroup[];
     errors: Array<MapParseError>;
 }
 

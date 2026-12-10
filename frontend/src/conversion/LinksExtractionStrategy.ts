@@ -32,6 +32,8 @@ export default class LinksExtractionStrategy implements IParseStrategy {
             'accelerator',
             'deaccelerator',
             'size',
+            // Avec l'espace : un lien partant d'un composant « groupware » doit rester un lien.
+            'group ',
         ];
     }
 

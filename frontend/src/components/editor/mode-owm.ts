@@ -135,6 +135,23 @@ interface DocCommentHighlightRules extends TextHighlightRules {
                         regex: '(pioneers|settlers|townplanners)(\\s*\\[)(-?\\d+(?:\\.\\d+)?)(\\,\\s*)(-?\\d+(?:\\.\\d+)?)(\\,\\s*)(-?\\d+(?:\\.\\d+)?)(\\,\\s*)(-?\\d+(?:\\.\\d+)?)(\\])',
                     },
                     {
+                        // Groupe (CARTE-01) : group <nom> [v1, m1, v2, m2]
+                        token: [
+                            'keyword',
+                            'variable.parameter.function.asp',
+                            'punctuation',
+                            'constant.numeric',
+                            'punctuation',
+                            'constant.numeric',
+                            'punctuation',
+                            'constant.numeric',
+                            'punctuation',
+                            'constant.numeric',
+                            'punctuation',
+                        ],
+                        regex: '(group)(\\s+[^\\[]+?)(\\s*\\[)(-?\\d+(?:\\.\\d+)?)(\\s*,\\s*)(-?\\d+(?:\\.\\d+)?)(\\s*,\\s*)(-?\\d+(?:\\.\\d+)?)(\\s*,\\s*)(-?\\d+(?:\\.\\d+)?)(\\s*\\])',
+                    },
+                    {
                         token: ['keyword', 'variable.parameter.function.asp', 'punctuation', 'comment', 'punctuation'],
                         regex: '(url)(\\s*[a-zA-Z0-9\\s*]+)(\\s*\\[)(\\s*[-+\'"/;:.#a-zA-Z0-9\\s*]+)(\\])',
                     },

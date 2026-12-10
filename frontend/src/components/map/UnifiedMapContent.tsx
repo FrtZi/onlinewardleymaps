@@ -5,9 +5,11 @@ import {PSTBounds, PSTCoordinates, PSTElement, ResizeHandle} from '../../types/m
 import {MapTheme} from '../../types/map/styles';
 import {UnifiedComponent} from '../../types/unified';
 import {ElementGrouping} from './components/ElementGrouping';
+import {MapGroup} from '../../mapGroups/mapGroup';
 
 interface ModernUnifiedMapContentProps {
     mapAttitudes: any[];
+    mapGroups?: MapGroup[];
     mapDimensions: MapDimensions;
     mapStyleDefs: MapTheme;
     mapText: string;

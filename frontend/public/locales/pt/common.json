@@ -240,6 +240,8 @@
             "to_indicate_flow_-_with_label": "Para indicar fluxo - com etiqueta",
             "pioneers,_settlers,_townplanners_area": "Área de pioneiros, colonos, urbanistas",
             "add_areas_indicating_which_type_of_working_approach_supports_component_development": "Adicionar áreas indicando que tipo de abordagem de trabalho suporta o desenvolvimento de componentes",
+            "group_around_a_domain": "Grupo em torno de um domínio",
+            "draw_a_named_outline_around_components_that_belong_to_the_same_domain": "Desenhar um contorno nomeado em torno dos componentes de um mesmo domínio",
             "build,_buy,_outsource_components": "Componentes de construção, compra, terceirização",
             "highlight_a_component_with_a_build,_buy,_or_outsource_method_of_execution": "Destacar um componente com um método de execução de construção, compra ou terceirização",
             "inertia_-_component_likely_to_face_resistance_to_change": "Inércia - componente provavelmente enfrentará resistência à mudança."

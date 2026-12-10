@@ -15,6 +15,7 @@ import {
 } from '../base';
 import {EvolvedElementData, PipelineData, UnifiedComponent, createUnifiedComponent} from './components';
 import {FlowLink} from './links';
+import type {MapGroup} from '../../mapGroups/mapGroup';
 
 /**
  * Unified WardleyMap structure with consolidated component types
@@ -54,6 +55,9 @@ export interface UnifiedWardleyMap {
     // Behavioral elements
     attitudes: MapAttitudes[];
     accelerators: MapAccelerators[];
+
+    // Contours nommés autour d'un domaine (CARTE-01) ; facultatif pour le code amont (MAINT-01).
+    groups?: MapGroup[];
 }
 
 /**
@@ -110,6 +114,7 @@ export const createEmptyMap = (): UnifiedWardleyMap => {
         urls: [],
         attitudes: [],
         accelerators: [],
+        groups: [],
     };
 };
 

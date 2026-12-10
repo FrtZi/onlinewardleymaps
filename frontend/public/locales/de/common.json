@@ -264,6 +264,8 @@
             "to_indicate_flow_-_with_label": "Um Fluss anzuzeigen - mit Beschriftung",
             "pioneers,_settlers,_townplanners_area": "Pioniere, Siedler, Stadtplaner Bereich",
             "add_areas_indicating_which_type_of_working_approach_supports_component_development": "Bereiche hinzufügen, die angeben, welche Art von Arbeitsansatz die Komponentenentwicklung unterstützt",
+            "group_around_a_domain": "Gruppe um einen Bereich",
+            "draw_a_named_outline_around_components_that_belong_to_the_same_domain": "Einen benannten Rahmen um Komponenten desselben Bereichs zeichnen",
             "build,_buy,_outsource_components": "Komponenten bauen, kaufen, auslagern",
             "highlight_a_component_with_a_build,_buy,_or_outsource_method_of_execution": "Eine Komponente mit einer Methode zur Ausführung durch Bauen, Kaufen oder Auslagern hervorheben",
             "inertia_-_component_likely_to_face_resistance_to_change": "Trägheit - Komponente, die wahrscheinlich auf Widerstand gegen Veränderungen stoßen wird."

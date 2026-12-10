@@ -18,13 +18,13 @@ logiciel d'origine) · **À couvrir** (fait, preuve manquante).
 
 | Id | Fonctionnalité | Type | Statut | Preuve |
 |----|----------------|------|--------|--------|
-| CARTE-01 | Groupe : sous-carte qui entoure un domaine | Fonctionnelle | Prévu | Tests `CARTE-01` (lecture et rendu) |
+| CARTE-01 | Groupe : sous-carte qui entoure un domaine | Fonctionnelle | Fait | Tests `CARTE-01` (`frontend/src/mapGroups/__tests__/`) |
 | CARTE-02 | Statut d'un composant : goulet ou sain | Fonctionnelle | Prévu | Tests `CARTE-02` (lecture et rendu) |
 | IMPORT-01 | Import d'un tableau CSV vers le texte de carte | Fonctionnelle | Prévu | Tests `IMPORT-01` |
 | EXPORT-01 | Export PNG double résolution et SVG | Fonctionnelle | Fait (amont), à couvrir | Manuel : voir la fiche |
 | EXPORT-02 | Les groupes et statuts apparaissent dans les exports | Fonctionnelle | Prévu | Test `EXPORT-02` (SVG) + manuel (PNG) |
-| ACCES-01 | Un statut n'est jamais porté par la seule couleur, contrastes AA | Non fonctionnelle (accessibilité) | Prévu | Tests `ACCES-01` |
-| COMPAT-01 | Une carte valide pour l'amont s'affiche à l'identique | Non fonctionnelle (compatibilité) | Prévu | Suite de tests amont verte |
+| ACCES-01 | Un statut n'est jamais porté par la seule couleur, contrastes AA | Non fonctionnelle (accessibilité) | En cours (groupes faits) | Tests `ACCES-01` |
+| COMPAT-01 | Une carte valide pour l'amont s'affiche à l'identique | Non fonctionnelle (compatibilité) | En cours | Suite de tests amont verte + tests `COMPAT-01` |
 | MAINT-01 | Le fork reste fusionnable avec l'amont | Non fonctionnelle (maintenabilité) | Prévu | Manuel : fusion de `upstream/main` à chaque montée |
 
 ## CARTE-01 — Groupe : sous-carte qui entoure
@@ -48,7 +48,8 @@ group Plateforme data [0.62, 0.30, 0.20, 0.75]
 l'intérieur. Le groupe est dessiné **derrière** les composants et les liens. Couleurs, épaisseur, rayon et taille
 du texte viennent de jetons de thème, déclinés pour chaque thème existant.
 
-**Éditeur.** `group` est coloré comme les autres mots-clés et figure dans l'aide de syntaxe.
+**Éditeur.** `group` est coloré comme les autres mots-clés, proposé à l'autocomplétion et figure dans l'aide
+de syntaxe (traduite dans les neuf langues de l'interface). Une ligne mal formée est surlignée en erreur.
 
 **Hors périmètre (pour l'instant).** Déplacer ou redimensionner le groupe à la souris ; groupe calculé
 automatiquement à partir de la liste de ses composants (l'import CSV le calcule, voir IMPORT-01).
@@ -133,6 +134,10 @@ nom du groupe, l'icône et le libellé du statut. Test automatique sur le SVG pr
 
 Le mot-clé `group` et les décorateurs de statut sont des ajouts : aucune carte existante ne change de rendu. La
 suite de tests amont (1 799 tests au 2026-12-10) reste verte à chaque commit.
+
+Piège connu : le lecteur de liens de l'amont prend toute ligne qu'il ne connaît pas pour un lien. Chaque
+nouveau mot-clé doit être ajouté à sa liste d'exclusions (`LinksExtractionStrategy.notLinks`), avec l'espace
+finale pour ne pas avaler un lien partant d'un composant dont le nom commence pareil.
 
 ## MAINT-01 — Rester fusionnable avec l'amont
 

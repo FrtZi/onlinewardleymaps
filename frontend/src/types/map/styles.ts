@@ -1,3 +1,5 @@
+import type {MapGroupTheme} from '../../mapGroups/mapGroup';
+
 // Basic Text Theme
 export interface TextTheme {
     fontSize?: string;
@@ -82,6 +84,7 @@ export interface MapTheme {
         fontSize?: string;
     };
     attitudes: MapAttitudeTheme;
+    group?: MapGroupTheme;
     methods: MapMethodsTheme;
     market?: {
         stroke?: string;
