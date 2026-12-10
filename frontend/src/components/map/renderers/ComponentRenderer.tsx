@@ -13,6 +13,7 @@ import SubMapSymbol from '../../symbols/SubMapSymbol';
 import Anchor from '../Anchor';
 import MapAccelerator from '../MapAccelerator';
 import MapComponent from '../MapComponent';
+import StatusBadge from '../../../componentStatus/StatusBadge';
 import MethodElement from '../MethodElement';
 import ModernPositionCalculator from '../ModernPositionCalculator';
 
@@ -228,6 +229,10 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = React.memo(({
                                                 })
                                             }
                                         />
+                                    )}
+
+                                    {el.decorators?.status && (
+                                        <StatusBadge status={el.decorators.status} mapStyleDefs={mapStyleDefs} labelSpacing={el.increaseLabelSpacing} />
                                     )}
 
                                     {el.pipeline && (

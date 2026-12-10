@@ -51,6 +51,10 @@
         "becomePatron": "후원자 되기 ❤️"
     },
     "map": {
+        "status": {
+            "bottleneck": "병목",
+            "healthy": "정상"
+        },
         "title": {
             "placeholder": "Enter map title",
             "ariaLabel": "Edit map title"
@@ -240,6 +244,8 @@
             "to_indicate_flow_-_with_label": "흐름 표시하기 - 라벨 포함",
             "pioneers,_settlers,_townplanners_area": "개척자, 정착자, 도시계획가 영역",
             "add_areas_indicating_which_type_of_working_approach_supports_component_development": "어떤 작업 방식이 구성 요소 개발을 지원하는지 나타내는 영역 추가",
+            "component_status": "컴포넌트 상태",
+            "mark_a_component_as_a_bottleneck_or_as_healthy,_shown_with_an_icon_and_a_label": "컴포넌트를 병목 또는 정상으로 아이콘과 레이블로 표시합니다",
             "group_around_a_domain": "도메인을 둘러싼 그룹",
             "draw_a_named_outline_around_components_that_belong_to_the_same_domain": "같은 도메인에 속한 컴포넌트를 이름 있는 윤곽선으로 둘러쌉니다",
             "build,_buy,_outsource_components": "구축, 구매, 외주 구성 요소",

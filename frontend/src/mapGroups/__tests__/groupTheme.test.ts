@@ -1,19 +1,8 @@
 import {WCAG_AA, blend, contrastRatio} from '../../accessibility/contrast';
-import {Colour, Dark, Handwritten, Plain, Wardley} from '../../constants/mapstyles';
-import {MapTheme} from '../../types/map/styles';
-
-// Fonds réels de la carte par thème. Le thème Wardley a un dégradé dont les bords descendent à #c4c4c4
-// (components/map/foundation/MapGraphics.tsx) : on vérifie le pire cas.
-const backgrounds: Array<[string, MapTheme, string[]]> = [
-    ['plain', Plain, ['#ffffff']],
-    ['handwritten', Handwritten, ['#ffffff']],
-    ['colour', Colour, ['#ffffff']],
-    ['wardley', Wardley, ['#ffffff', '#c4c4c4']],
-    ['dark', Dark, [Dark.containerBackground as string]],
-];
+import {MAP_BACKGROUNDS} from '../../accessibility/mapBackgrounds';
 
 describe('ACCES-01 contrastes des groupes (CARTE-01)', () => {
-    describe.each(backgrounds)('thème %s', (_name, theme, mapBackgrounds) => {
+    describe.each(MAP_BACKGROUNDS)('thème %s', (_name, theme, mapBackgrounds) => {
         const group = theme.group!;
 
         it.each(mapBackgrounds)('nom du groupe lisible sur %s (≥ 4,5:1)', background => {

@@ -88,6 +88,11 @@ const usages: Usage[] = [
         ],
     },
     {
+        title: 'Component status',
+        summary: 'Mark a component as a bottleneck or as healthy, shown with an icon and a label',
+        examples: ['component Data catalogue [0.55, 0.35] (bottleneck)', 'component Warehouse [0.40, 0.70] (buy) (healthy)'],
+    },
+    {
         title: 'Group around a domain',
         summary: 'Draw a named outline around components that belong to the same domain',
         examples: ['group <name> [<visibility>, <maturity>, <visibility2>, <maturity2>]', 'group Data platform [0.62, 0.30, 0.20, 0.75]'],

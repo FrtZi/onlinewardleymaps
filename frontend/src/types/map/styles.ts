@@ -1,3 +1,4 @@
+import type {MapStatusTheme} from '../../componentStatus/componentStatus';
 import type {MapGroupTheme} from '../../mapGroups/mapGroup';
 
 // Basic Text Theme
@@ -85,6 +86,7 @@ export interface MapTheme {
     };
     attitudes: MapAttitudeTheme;
     group?: MapGroupTheme;
+    status?: MapStatusTheme;
     methods: MapMethodsTheme;
     market?: {
         stroke?: string;

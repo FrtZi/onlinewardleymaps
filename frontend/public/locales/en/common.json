@@ -51,6 +51,10 @@
         "becomePatron": "Become a Patron ❤️"
     },
     "map": {
+        "status": {
+            "bottleneck": "bottleneck",
+            "healthy": "healthy"
+        },
         "title": {
             "placeholder": "Enter map title",
             "ariaLabel": "Edit map title"
@@ -264,6 +268,8 @@
             "to_indicate_flow_-_with_label": "To indicate flow - with label",
             "pioneers,_settlers,_townplanners_area": "Pioneers, Settlers, Townplanners area",
             "add_areas_indicating_which_type_of_working_approach_supports_component_development": "Add areas indicating which type of working approach supports component development",
+            "component_status": "Component status",
+            "mark_a_component_as_a_bottleneck_or_as_healthy,_shown_with_an_icon_and_a_label": "Mark a component as a bottleneck or as healthy, shown with an icon and a label",
             "group_around_a_domain": "Group around a domain",
             "draw_a_named_outline_around_components_that_belong_to_the_same_domain": "Draw a named outline around components that belong to the same domain",
             "build,_buy,_outsource_components": "Build, buy, outsource components",

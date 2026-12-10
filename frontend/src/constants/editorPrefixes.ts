@@ -44,6 +44,8 @@ export const EditorPrefixes: string[] = [
     '(build)',
     '(buy)',
     '(outsource)',
+    '(bottleneck)',
+    '(healthy)',
     'evolve',
     'inertia',
     'pipeline',

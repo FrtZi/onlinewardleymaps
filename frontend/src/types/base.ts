@@ -1,3 +1,4 @@
+import type {ComponentStatus} from '../componentStatus/componentStatus';
 import type {MapGroup} from '../mapGroups/mapGroup';
 
 export interface Link {
@@ -192,6 +193,8 @@ export interface ComponentDecorator {
     buy: boolean;
     build: boolean;
     outsource: boolean;
+    // Absent quand le composant n'a pas de statut (CARTE-02, COMPAT-01).
+    status?: ComponentStatus;
 }
 
 export interface EvolvedElement {

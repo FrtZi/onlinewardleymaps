@@ -130,6 +130,15 @@ export const Plain: MapTheme = {
         fontWeight: 'bold',
         labelPadding: 8,
     },
+    // Statuts des composants (CARTE-02) ; contrastes vérifiés par le test ACCES-01.
+    status: {
+        bottleneck: {color: '#8c1d18'},
+        healthy: {color: '#14501a'},
+        fontSize: '11px',
+        fontWeight: 'bold',
+        iconSize: 12,
+        offset: {x: -6, y: 11},
+    },
 };
 
 export const Handwritten = mergeIntoDefault({
@@ -295,6 +304,14 @@ export const Dark = mergeIntoDefault({
         fontSize: '13px',
         fontWeight: 'bold',
         labelPadding: 8,
+    },
+    status: {
+        bottleneck: {color: '#ff8a80'},
+        healthy: {color: '#81c784'},
+        fontSize: '11px',
+        fontWeight: 'bold',
+        iconSize: 12,
+        offset: {x: -6, y: 11},
     },
     pipelineArrowHeight: 5,
     pipelineArrowWidth: 5,

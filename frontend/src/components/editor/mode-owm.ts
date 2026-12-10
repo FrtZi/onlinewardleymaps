@@ -161,7 +161,7 @@ interface DocCommentHighlightRules extends TextHighlightRules {
                     },
                     {
                         token: ['punctuation', 'keyword', 'punctuation'],
-                        regex: '(\\s*\\()([-+(build|buy|outsource|ecosystem|market)\\s*]+)(\\))',
+                        regex: '(\\s*\\()([-+(build|buy|outsource|ecosystem|market|bottleneck|healthy)\\s*]+)(\\))',
                     },
                     {
                         token: 'punctuation.definition.comment.asp',

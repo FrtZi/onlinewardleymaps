@@ -51,6 +51,10 @@
         "becomePatron": "パトロンになる ❤️"
     },
     "map": {
+        "status": {
+            "bottleneck": "ボトルネック",
+            "healthy": "健全"
+        },
         "title": {
             "placeholder": "Enter map title",
             "ariaLabel": "Edit map title"
@@ -240,6 +244,8 @@
             "to_indicate_flow_-_with_label": "フローを示す - ラベル付き",
             "pioneers,_settlers,_townplanners_area": "パイオニア、セトラー、タウンプランナーエリア",
             "add_areas_indicating_which_type_of_working_approach_supports_component_development": "コンポーネント開発をサポートする作業アプローチのタイプを示すエリアを追加",
+            "component_status": "コンポーネントの状態",
+            "mark_a_component_as_a_bottleneck_or_as_healthy,_shown_with_an_icon_and_a_label": "コンポーネントをボトルネックまたは健全としてアイコンとラベルで示す",
             "group_around_a_domain": "ドメインを囲むグループ",
             "draw_a_named_outline_around_components_that_belong_to_the_same_domain": "同じドメインに属するコンポーネントを名前付きの枠で囲む",
             "build,_buy,_outsource_components": "ビルド、バイ、アウトソースのコンポーネント",

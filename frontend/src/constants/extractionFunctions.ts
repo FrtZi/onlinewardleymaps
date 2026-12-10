@@ -1,3 +1,4 @@
+import {statusDecorator} from '../componentStatus/statusDecorator';
 import merge from 'lodash.merge';
 import {ComponentLabel, IProvideBaseElement, IProvideDecoratorsConfig} from '../types/base';
 import * as Defaults from './defaults';
@@ -482,7 +483,7 @@ export const decorators = (
         baseElement.decorators = {...defaultDecorators, ...baseElement.decorators};
     }
 
-    [methodDecorator, marketDecorator, ecosystemDecorator].forEach(d => merge(baseElement, d(baseElement, element)));
+    [methodDecorator, marketDecorator, ecosystemDecorator, statusDecorator].forEach(d => merge(baseElement, d(baseElement, element)));
     return baseElement;
 };
 
@@ -631,6 +632,11 @@ export const setNumber = (
     Object.assign(baseElement, {number: parseInt(number)});
 };
 
+// Vrai si le mot figure dans l'une des paires de parenthèses de la ligne, et pas seulement dans la première :
+// une ligne peut porter plusieurs décorateurs, « (healthy) (buy) » comme « (buy) (healthy) » (CARTE-02).
+const inParentheses = (element: string, word: string): boolean =>
+    Array.from(element.matchAll(/\(([^)]*)\)/g)).some(group => group[1].includes(word));
+
 const methodDecorator = (
     baseElement: IProvideBaseElement & {
         decorators?: {
@@ -647,7 +653,7 @@ const methodDecorator = (
     let parentAttributes = {};
     for (let i = 0; i < meths.length; i++) {
         const meth = meths[i];
-        if (element.indexOf(meth) > -1 && element.indexOf('(') < element.indexOf(meth) && element.indexOf(')') > element.indexOf(meth)) {
+        if (inParentheses(element, meth)) {
             decs[meth] = true;
             parentAttributes = {increaseLabelSpacing: 2};
             break;
@@ -665,12 +671,7 @@ const marketDecorator = (
 ) => {
     const decs: {[key: string]: boolean} = {};
     let parentAttributes = {};
-    if (
-        (element.indexOf('market') > -1 &&
-            element.indexOf('(') < element.indexOf('market') &&
-            element.indexOf(')') > element.indexOf('market')) ||
-        element.indexOf('market') === 0
-    ) {
+    if (inParentheses(element, 'market') || element.indexOf('market') === 0) {
         decs.market = true;
         parentAttributes = {increaseLabelSpacing: 2};
     }
@@ -686,12 +687,7 @@ const ecosystemDecorator = (
 ) => {
     const decs: {[key: string]: boolean} = {};
     let parentAttributes = {};
-    if (
-        (element.indexOf('ecosystem') > -1 &&
-            element.indexOf('(') < element.indexOf('ecosystem') &&
-            element.indexOf(')') > element.indexOf('ecosystem')) ||
-        element.indexOf('ecosystem') === 0
-    ) {
+    if (inParentheses(element, 'ecosystem') || element.indexOf('ecosystem') === 0) {
         decs.ecosystem = true;
         parentAttributes = {increaseLabelSpacing: 3};
     }

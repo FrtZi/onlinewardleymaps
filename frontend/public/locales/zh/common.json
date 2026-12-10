@@ -51,6 +51,10 @@
         "becomePatron": "成为赞助者 ❤️"
     },
     "map": {
+        "status": {
+            "bottleneck": "瓶颈",
+            "healthy": "健康"
+        },
         "title": {
             "placeholder": "Enter map title",
             "ariaLabel": "Edit map title"
@@ -240,6 +244,8 @@
             "to_indicate_flow_-_with_label": "指示流向 - 带标签",
             "pioneers,_settlers,_townplanners_area": "先驱者，定居者，城镇规划者区域",
             "add_areas_indicating_which_type_of_working_approach_supports_component_development": "添加区域指示哪种工作方式支持组件开发",
+            "component_status": "组件状态",
+            "mark_a_component_as_a_bottleneck_or_as_healthy,_shown_with_an_icon_and_a_label": "用图标和标签将组件标记为瓶颈或健康",
             "group_around_a_domain": "围绕领域的分组",
             "draw_a_named_outline_around_components_that_belong_to_the_same_domain": "用带名称的轮廓框住属于同一领域的组件",
             "build,_buy,_outsource_components": "构建、购买、外包组件",
