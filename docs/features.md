@@ -24,7 +24,7 @@ logiciel d'origine) · **À couvrir** (fait, preuve manquante).
 | EXPORT-01 | Export PNG double résolution et SVG | Fonctionnelle | Fait (amont), à couvrir | Manuel : voir la fiche |
 | EXPORT-02 | Les groupes et statuts apparaissent dans les exports | Fonctionnelle | Prévu | Test `EXPORT-02` (SVG) + manuel (PNG) |
 | CARTE-03 | Légende discrète de toute la notation utilisée sur la carte | Fonctionnelle | Prévu | Tests `CARTE-03` + manuel (export) |
-| CHARTE-01 | Thèmes à la charte Altaïra, sombre et clair | Fonctionnelle | Prévu | Tests `CHARTE-01` + manuel (polices dans l'export PNG) |
+| CHARTE-01 | Thèmes à la charte Altaïra, sombre et clair | Fonctionnelle | Fait, export PNG à couvrir | Tests `CHARTE-01` (`frontend/src/charter/__tests__/`) ; polices dans le PNG : manuel, avec BL-04 |
 | ACCES-01 | Un statut n'est jamais porté par la seule couleur, contrastes AA | Non fonctionnelle (accessibilité) | Fait pour les thèmes existants | Tests `ACCES-01` (contrastes calculés depuis les jetons, chaque thème) |
 | COMPAT-01 | Une carte valide pour l'amont s'affiche à l'identique | Non fonctionnelle (compatibilité) | En cours | Suite de tests amont verte + tests `COMPAT-01` |
 | MAINT-01 | Le fork reste fusionnable avec l'amont | Non fonctionnelle (maintenabilité) | Prévu | Manuel : fusion de `upstream/main` à chaque montée |
@@ -188,6 +188,12 @@ attirer l'œil (évolution, goulet). Le thème est proposé dans l'autocompléti
 1. `style altaira` et `style altaira-light` changent le rendu ; les autres styles sont inchangés.
 2. Chaque couleur vient de la palette de la charte ; contrastes AA vérifiés depuis les jetons (ACCES-01).
 3. L'export PNG garde les polices de la charte (vérifié à la main).
+
+**Réalisation.** Les deux thèmes sont construits par une même fonction à partir des rôles de couleur de D-07
+(`frontend/src/charter/`) ; un test vérifie qu'aucune couleur ne sort de la palette. Le titre et les axes, dont
+la police était écrite en dur dans l'amont, lisent des jetons facultatifs. Polices `@fontsource` 5.3.0 (la 5.3.1
+n'avait que quatre jours). Rendu ajusté sur la maquette de référence (D-07) ; statuts en feu tricolore.
+Défauts d'origine trouvés et corrigés en route : DEF-001 et DEF-002 ([defects.md](defects.md)).
 
 ## ACCES-01 — Accessibilité des statuts et des groupes
 

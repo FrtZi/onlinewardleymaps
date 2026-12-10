@@ -84,34 +84,36 @@ navigateur suffit ; à reconsidérer si l'agent doit produire des images sans in
 ## D-07 · Charte Altaïra : deux thèmes de carte, sombre et clair (2026-12-10)
 
 **Choix.** Deux thèmes de plus, choisis comme les autres par la ligne `style` : `style altaira` (sombre) et
-`style altaira-light` (clair). Couleurs reprises **telles quelles** des deux thèmes du modèle PowerPoint de la
-charte (*Altaira dark*, *Altaira light*), identiques à celles du site :
+`style altaira-light` (clair). Couleurs des deux thèmes du modèle PowerPoint de la charte (*Altaira dark*,
+*Altaira light*), identiques à celles du site ; rendu ajusté sur la maquette de référence d'une carte de maturité
+fournie par Frantz (points cerclés, zones pleines, capitales espacées, leviers numérotés en disques ambre).
 
 | Rôle sur la carte | Sombre | Clair |
 |-------------------|--------|-------|
 | Fond | `#0A0A0A` | `#FAFAFA` |
-| Titre | `#FAEDD9` (crème) | `#0A0A0A` (encre) |
-| Texte, composants | `#E8E6E0` | `#3A362F` |
-| Liens, axes, texte atténué | `#B8AFA0` | `#57524A` |
-| Fond des groupes, de la légende | `#171310` | `#F1EEE7` |
-| Bordures discrètes | `#332C22` | `#DCD5C6` |
-| Accent : évolution, goulet | `#FF9A3C` (ambre) | `#A15917` (ambre lisible sur clair) |
-| Sain | `#B8AFA0` | `#57524A` |
+| Titre et noms des composants | `#FAEDD9` (crème) | `#0A0A0A` (encre) |
+| Liens, axes, noms de zone, flèche d'évolution | `#B8AFA0` | `#57524A` |
+| Fond des zones (groupes) et des cadres | `#1F1D19` (maquette) | `#F1EEE7` |
+| Mouvement : position cible, inertie, leviers | `#FF9A3C` (ambre) | `#A15917` (ambre lisible sur clair) |
+| Statut goulet (feu rouge) | `#FF8FA3` (rouge rosé) | `#8B1E3F` (bordeaux) |
+| Statut sain (feu vert) | `#7FD69B` (vert doux) | `#2E6B3F` (vert soutenu) |
 
-Polices de la charte : Jost Light pour le titre, Work Sans pour le reste, servies par l'application elle-même
-(paquets `@fontsource`), sans appel à un service extérieur.
+Polices : Jost (titre, en demi-gras comme sur la maquette, plus lisible en grand que le Light de la charte) et
+Work Sans (le reste), servies par l'application (paquets `@fontsource`), sans appel à un service extérieur.
 
-**Pourquoi « sain » sans vert.** La charte n'a pas de vert ; un statut n'est jamais porté par la couleur seule
-(icône + libellé, ACCES-01). Le goulet prend l'ambre, seule couleur vive, et le sain reste neutre : l'œil va
-d'abord à ce qui pose problème.
+**Statuts en feu tricolore (Frantz, 2026-12-10).** La charte n'a ni rouge ni vert ; Frantz préfère les couleurs
+du feu tricolore, plus parlantes en audit, nuancées pour chaque fond : bordeaux sur clair, rouge rosé sur sombre.
+Elles s'ajoutent à l'icône et au libellé, qui portent le sens seuls (ACCES-01). Le statut se dessine en pastille.
 
 **Écarté.**
 - *Un sélecteur de charte dans l'interface* : la ligne `style` existe déjà, est enregistrée avec la carte et
   sera écrite par l'import CSV et l'agent ; un menu n'ajoute rien (YAGNI).
 - *Charger les polices depuis Google Fonts* : un appel extérieur à chaque ouverture, et rien n'est garanti
   hors ligne.
-- *Ajouter un rouge et un vert pour les statuts* : hors charte, et inutile puisque l'icône et le libellé portent
-  le sens.
+- *Statuts aux couleurs de la charte seulement* (ambre pour le goulet, neutre pour sain), première proposition :
+  remplacée par le feu tricolore, à la demande de Frantz.
+- *Zones sans aucun contour*, comme sur la maquette : la limite d'un groupe est une information ; un trait
+  transparent garde le contraste 3:1 sans alourdir.
 - *Thèmes aux noms neutres* : la charte est celle d'Altaïra et le fork existe pour ses audits ; la nommer
   dit ce qu'elle est.
 

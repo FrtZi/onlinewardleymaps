@@ -69,6 +69,7 @@ tasks = [
   "[x] Validé par Frantz",
   "[ ] Test automatique sur le SVG exporté",
   "[ ] Vérification à la main du PNG",
+  "[ ] Thèmes de la charte dans le PNG : polices gardées, fond sombre sans bord blanc",
 ]
 
 [[item]]
@@ -77,14 +78,14 @@ title = "Thèmes à la charte Altaïra, sombre et clair"
 moscow = "should"
 milestone = "R1"
 module = "charte"
-status = "to do"
+status = "done"
 added = 2026-12-10
 depends_on = ["BL-02"]
 features = ["CHARTE-01"]
 tasks = [
   "[x] Validé par Frantz",
-  "[ ] Thèmes altaira et altaira-light, contrastes vérifiés",
-  "[ ] Polices Jost et Work Sans servies par l'application",
+  "[x] Thèmes altaira et altaira-light, contrastes vérifiés",
+  "[x] Polices Jost et Work Sans servies par l'application",
 ]
 
 [[item]]
